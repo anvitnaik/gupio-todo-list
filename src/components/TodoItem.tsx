@@ -78,8 +78,6 @@ export function TodoItem({
       className={`glass-card rounded-lg shadow-sm p-4 mb-3 transition-all ${
         isDragging ? 'opacity-50' : ''
       } ${todo.completed ? 'opacity-75' : ''}`}
-      role="listitem"
-      aria-label={`Todo: ${todo.title}`}
     >
       {isEditing ? (
         <div className="space-y-3">

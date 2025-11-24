@@ -77,13 +77,9 @@ export function TodoList({
   }
 
   return (
-    <div
-      role="list"
-      aria-label="Todo list"
-      className="space-y-2"
-    >
+    <ul role="list" aria-label="Todo list" className="space-y-2">
       {todos.map((todo) => (
-        <div
+        <li
           key={todo.id}
           draggable
           onDragStart={handleDragStart(todo.id)}
@@ -92,9 +88,7 @@ export function TodoList({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop(todo.id)}
           className={`transition-all ${
-            dragOverId === todo.id && draggedId !== todo.id
-              ? 'transform translate-y-2'
-              : ''
+            dragOverId === todo.id && draggedId !== todo.id ? 'transform translate-y-2' : ''
           }`}
         >
           <TodoItem
@@ -105,14 +99,13 @@ export function TodoList({
             isDragging={draggedId === todo.id}
             dragHandleProps={{
               onMouseDown: (e: React.MouseEvent) => {
-                // Prevent text selection while dragging
                 e.preventDefault();
               },
             }}
           />
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

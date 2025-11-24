@@ -2,153 +2,200 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Simple Light Theme Variables */
+/* --------------------------------------------- */
+/*            SUPER COLORFUL THEME UI            */
+/* --------------------------------------------- */
 :root {
-  --text: #0f172a;       /* dark slate */
-  --text-soft: #334155;  /* softer text */
-  --bg: #ffffff;         /* page background */
-  --card-bg: #ffffff;    /* card background */
-  --muted: #f1f5f9;      /* subtle surfaces */
-  --accent: #2563eb;     /* simple blue */
+  --text: #0f172a;
+  --text-soft: #475569;
+
+  /* FULL PAGE GRADIENT BACKGROUND */
+  --bg: linear-gradient(135deg, #ffecd2 0%, #fcb69f 20%, #ff9a9e 40%, #fad0c4 60%, #fbc2eb 80%, #a6c1ee 100%);
+
+  /* Colorful Card Gradients */
+  --card-1: linear-gradient(135deg, #667eea, #764ba2);
+  --card-2: linear-gradient(135deg, #ff758c, #ff7eb3);
+  --card-3: linear-gradient(135deg, #43cea2, #185a9d);
+  --card-4: linear-gradient(135deg, #f6d365, #fda085);
+
+  /* Inputs */
+  --input-bg: linear-gradient(135deg, #ffffff 0%, #f3e7ff 100%);
+
+  /* Accent Buttons */
+  --accent-1: linear-gradient(135deg, #6a11cb, #2575fc);
+  --accent-2: linear-gradient(135deg, #ff416c, #ff4b2b);
+  --accent-3: linear-gradient(135deg, #00c6ff, #0072ff);
+
+  --radius: 16px;
 }
 
-/* Base styles */
+/* --------------------------------------------- */
+/*                GLOBAL BACKGROUND              */
+/* --------------------------------------------- */
 @layer base {
-  * {
-    @apply focus-visible:outline-none;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
   body {
     margin: 0;
-    padding: 0;
+    padding: 1rem;
     min-height: 100vh;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-    /* SIMPLE CLEAN BACKGROUND */
-    background-color: var(--bg) !important;
+    background: var(--bg);
+    background-size: 300% 300%;
+    animation: rainbowMove 12s ease infinite;
+    font-family: "Inter", system-ui, sans-serif;
     color: var(--text);
-
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  #root {
-    position: relative;
-    z-index: 1;
   }
 }
 
-/* Simple Scrollbar */
+@keyframes rainbowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --------------------------------------------- */
+/*                COLORFUL SCROLLBAR             */
+/* --------------------------------------------- */
 ::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
+  width: 12px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: linear-gradient(180deg, #6a11cb, #ff4b2b);
+  border-radius: 12px;
 }
 
-/* Utilities (Simple flat UI) */
-@layer utilities {
-  /* Card */
-  .card {
-    background: var(--card-bg);
-    border: 1px solid #e6e9ee;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(16,24,40,0.04);
-  }
+/* --------------------------------------------- */
+/*                 COLORFUL INPUTS               */
+/* --------------------------------------------- */
+.input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--input-bg);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
+  transition: 0.3s ease;
+  font-size: 1rem;
+}
 
-  /* Input */
-  .input {
-    background: #ffffff;
-    color: var(--text);
-    border: 1px solid #e6e9ee;
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-    width: 100%;
-    font-size: 1rem;
-  }
+.input:focus {
+  outline: none;
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+}
 
-  .input::placeholder {
-    color: #9aa4b2;
-  }
+/* --------------------------------------------- */
+/*               COLORFUL BUTTONS                */
+/* --------------------------------------------- */
+.btn-primary {
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius);
+  color: white;
+  font-weight: 700;
+  background: var(--accent-1);
+  border: none;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: 0.3s ease;
+}
 
-  .input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
-    outline: none;
-  }
+.btn-primary:hover {
+  background: var(--accent-2);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
 
-  /* Button */
-  .btn-primary {
-    background: var(--accent);
-    color: #ffffff;
-    border: none;
-    padding: 0.5rem 0.9rem;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.12s ease, background-color 0.12s ease;
-  }
+.btn-primary:active {
+  transform: scale(0.97);
+}
 
-  .btn-primary:hover {
-    background: #1d4ed8;
-    transform: translateY(-1px);
-  }
+/* --------------------------------------------- */
+/*       COLORFUL GRADIENT HEADING TEXT          */
+/* --------------------------------------------- */
+h1, h2, h3 {
+  background: linear-gradient(90deg, #ff4b2b, #ff8dc7, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
 
-  .btn-ghost {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--text);
-    padding: 0.45rem 0.8rem;
-    border-radius: 8px;
-    cursor: pointer;
-  }
+/* --------------------------------------------- */
+/*               DEFAULT CARD STYLE              */
+/* --------------------------------------------- */
+.card {
+  background: var(--card-1);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  color: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.22);
+  transition: 0.3s ease;
+}
 
-  h1,h2,h3,h4,h5,h6 {
-    color: var(--text);
-    margin: 0;
-  }
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
 
-  p, span, label {
-    color: var(--text-soft);
-  }
+/* Extra card variations */
+.card.pink { background: var(--card-2); }
+.card.green { background: var(--card-3); }
+.card.orange { background: var(--card-4); }
 
-  .muted {
-    color: #6b7280;
-  }
+/* --------------------------------------------- */
+/*                NEW BOX FORMATS                */
+/* --------------------------------------------- */
 
-  select.input {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-color: #ffffff;
-  }
+/* 🌈 1. GLOW BOX */
+.glow-box {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 0 18px rgba(255, 0, 150, 0.4),
+    0 0 28px rgba(0, 140, 255, 0.4);
+  animation: glowMove 3s infinite ease-in-out;
+}
 
-  input[type="checkbox"] {
-    accent-color: var(--accent);
-  }
+@keyframes glowMove {
+  0% { box-shadow: 0 0 20px rgba(255,0,150,.4), 0 0 30px rgba(0,140,255,.4); }
+  50% { box-shadow: 0 0 30px rgba(255,0,150,.6), 0 0 40px rgba(0,140,255,.6); }
+  100% { box-shadow: 0 0 20px rgba(255,0,150,.4), 0 0 30px rgba(0,140,255,.4); }
+}
 
-  /* Hide any leftover canvases or background-divs as a fallback */
-  canvas#bg-canvas,
-  canvas.background-canvas,
-  .background-scene,
-  #background-scene {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
+/* 💎 2. GLASS BOX */
+.glass-box {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 1.5rem;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+/* 🎨 3. TILTED GRADIENT BOX */
+.tilt-box {
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ff9a9e, #fad0c4);
+  color: white;
+  transform: rotate(-1.5deg);
+  transition: 0.3s ease;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.tilt-box:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* 🟦 4. 3D POP-UP BOX */
+.pop-box {
+  padding: 1.6rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+.pop-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -10px rgba(0,0,0,0.35);
 }
