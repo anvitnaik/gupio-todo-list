@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simple Light Theme Variables */
+:root {
+  --text: #0f172a;       /* dark slate */
+  --text-soft: #334155;  /* softer text */
+  --bg: #ffffff;         /* page background */
+  --card-bg: #ffffff;    /* card background */
+  --muted: #f1f5f9;      /* subtle surfaces */
+  --accent: #2563eb;     /* simple blue */
+}
+
+/* Base styles */
+@layer base {
+  * {
+    @apply focus-visible:outline-none;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* SIMPLE CLEAN BACKGROUND */
+    background-color: var(--bg) !important;
+    color: var(--text);
+
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Simple Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Utilities (Simple flat UI) */
+@layer utilities {
+  /* Card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid #e6e9ee;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(16,24,40,0.04);
+  }
+
+  /* Input */
+  .input {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #e6e9ee;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .input::placeholder {
+    color: #9aa4b2;
+  }
+
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    outline: none;
+  }
+
+  /* Button */
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+  }
+
+  .btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text);
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    color: var(--text);
+    margin: 0;
+  }
+
+  p, span, label {
+    color: var(--text-soft);
+  }
+
+  .muted {
+    color: #6b7280;
+  }
+
+  select.input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--accent);
+  }
+
+  /* Hide any leftover canvases or background-divs as a fallback */
+  canvas#bg-canvas,
+  canvas.background-canvas,
+  .background-scene,
+  #background-scene {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
